@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/tictools/design-patterns__observer/issues"
   },
-  "homepage": "https://github.com/tictools/design-patterns__observer#readme"
+  "homepage": "https://github.com/tictools/design-patterns__observer#readme",
+  "dependencies": {
+    "vitest": "3.2.4"
+  }
 }

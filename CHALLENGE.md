@@ -49,7 +49,6 @@ The main code is located in the `./src` directory. Please note that no directori
 
 ## Points of Attention
 
-- Notifications must be asynchronous (`Promise<void>` allowed)
 - The subject must not know the internal logic of the observers
 - The subject must be able to subscribe and unsubscribe observers dynamically
 
@@ -173,15 +172,14 @@ describe("OrderService - starter (badly designed)", () => {
 
 ### Phase 1 — Subject Design
 
-1. Create `src/lib/observer.ts` with `Subject` and `Observer` interfaces.
+1. Create `Subject` and `Observer` interfaces (`./src/subjects/Subject.ts` | `./src/observers/Observer.ts`).
 2. Implement `OrderSubject` with `subscribe`, `unsubscribe`, and `notify` methods.
-3. Notifications should be asynchronous (`Promise.all` inside `notify`).
 
 ### Phase 2 — Observer Implementations
 
 1. Create 3 observers: `LogisticsObserver`, `AccountsObserver`, and `EmailObserver` in `src/observers/`.
-2. Each must implement `dispatch(event, payload)`.
-3. Avoid complex logic in `dispatch`: use simulated `console.log` for testing with mocks.
+2. Each must implement `update(payload)`.
+3. Avoid complex logic in `update`: use simulated `console.log` for testing with mocks.
 
 ### Phase 3 — Integration with `OrderService`
 

@@ -21,7 +21,7 @@ The **Observer Pattern** belongs to the group of behavioral patterns. It allows 
 ## Components
 
 - **Subject (or Observable)**: exposes methods to register, remove, and notify observers.
-- **Observer**: defines the interface that observers must implement (e.g., `dispatch(event)`).
+- **Observer**: defines the interface that observers must implement (e.g., `update(event)`).
 - **ConcreteSubject / ConcreteObserver**: concrete implementations that encapsulate state and reaction.
 
 ## Benefits
@@ -43,7 +43,7 @@ The **Observer Pattern** belongs to the group of behavioral patterns. It allows 
 export type EventType = "ORDER_CREATED" | "ORDER_SHIPPED" | "ORDER_CANCELLED";
 
 export interface Observer {
-  dispatch(event: EventType, payload?: unknown): Promise<void> | void;
+  update(event: EventType, payload?: unknown): Promise<void> | void;
 }
 
 export interface Subject {
@@ -66,7 +66,7 @@ export class OrderSubject implements Subject {
 
   async notify(event: EventType, payload?: unknown) {
     const promises = Array.from(this.observers).map((observer) =>
-      Promise.resolve(observer.dispatch(event, payload))
+      Promise.resolve(observer.update(event, payload))
     );
     return Promise.all(promises);
   }
@@ -74,7 +74,7 @@ export class OrderSubject implements Subject {
 
 // Example observer
 export class LogisticsObserver implements Observer {
-  async dispatch(event: EventType, payload?: any) {
+  async update(event: EventType, payload?: any) {
     if (event === "ORDER_SHIPPED") {
       // perform logistics action
       console.log("Logistics: prepare shipment for", payload.orderId);
@@ -85,7 +85,7 @@ export class LogisticsObserver implements Observer {
 
 ## Best practices
 
-- Make `dispatch` idempotent or catch errors to prevent a failed observer from blocking the rest.
+- Make `update` idempotent or catch errors to prevent a failed observer from blocking the rest.
 - Avoid sending too much data in each notification; provide only the identifier and let the observer fetch details if needed.
 - Manage the lifecycle of observers: unsubscribe when no longer needed.
 - Test subject and observers with isolated tests (mocks / spies).

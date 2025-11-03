@@ -3,23 +3,27 @@
   "version": "1.0.0",
   "description": "Educational example of the Observer design pattern in TypeScript.",
   "main": "index.js",
-  "scripts": {
-    "test": "vitest",
-    "test:watch": "npm run test -- --watch"
-  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tictools/design-patterns__observer.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/tictools/design-patterns__observer/issues"
   },
   "homepage": "https://github.com/tictools/design-patterns__observer#readme",
-  "dependencies": {
-    "vitest": "3.2.4"
+  "scripts": {
+    "test": "vitest",
+    "test:watch": "npm run test -- --watch",
+    "tsc": "tsc --noEmit",
+    "tsc:build": "tsc",
+    "tsc:watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.0.6"
   }
 }

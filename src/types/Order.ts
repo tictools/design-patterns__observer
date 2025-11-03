@@ -1,4 +1,3 @@
-// src/types/index.ts
 export type OrderStatus = "CREATED" | "SHIPPED" | "CANCELLED";
 
 export interface Order {
